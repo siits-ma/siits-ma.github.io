@@ -573,6 +573,9 @@ header.scrolled{box-shadow:0 6px 20px rgba(10,25,5,.35)}
 /* صفحة بداية الحملة النضالية (بأسلوب بطاقات المكتب الوطني): تُفعَّل من SIITS.CAMPAIGN في content.js */
 .splash.camp{background:radial-gradient(ellipse at 50% 40%,#3B6421 0%,#1F3A12 45%,#0E1D07 100%)!important}
 .splash.camp .nv-hero,.splash.camp .nv-in{display:none}
+/* لا يُرسم محتوى صفحة البداية إلا بعد أن يقرر التطبيق أيّها يعرض (تفادياً لومضة الصفحة القديمة). احتياط: يظهر وحده بعد ثانيتين إن تعطل شيء */
+.splash:not(.ready){background:radial-gradient(ellipse at 50% 40%,#3B6421 0%,#1F3A12 45%,#0E1D07 100%)!important}
+.splash:not(.ready)>*{visibility:hidden;animation:czReveal 0s 2s forwards}@keyframes czReveal{to{visibility:visible}}
 .cz{--gold:#E9C46A;--gold2:#F4DFA6;--red:#C8282B;--deep:#1F3A12;position:relative;max-width:480px;margin:0 auto;min-height:100%;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;color:#fff;text-align:center}
 .cz-fr{position:relative;flex:1;border:1.5px solid rgba(233,196,106,.45);border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
 .cz-glow{position:absolute;left:50%;top:44%;width:560px;height:560px;margin:-280px 0 0 -280px;background:repeating-conic-gradient(rgba(233,196,106,.09) 0 5deg,transparent 5deg 15deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);pointer-events:none}
@@ -1175,6 +1178,7 @@ header.scrolled{box-shadow:0 6px 20px rgba(10,25,5,.35)}
         if(s<=0){cd.innerHTML='<strong>اليوم</strong><span>الموعد</span>';return}
         var d=Math.floor(s/86400),h=Math.floor(s%86400/3600);cd.innerHTML=d>0?'<strong>'+d+'</strong><span>'+(d==1?"يوم":d==2?"يومان":d<=10?"أيام":"يوماً")+'</span>':'<strong>'+h+'</strong><span>ساعة</span>'}
       tick();var iv=setInterval(function(){if(sp.hidden){clearInterval(iv);return}tick()},30000)}
+    sp.classList.add("ready");
   })();
 
   (function(){var b=$("#spPics");if(!b)return;var f=b.querySelectorAll("figure"),d=b.querySelectorAll(".sp-pd i"),i=0,sp=$("#splash");
