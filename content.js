@@ -13,8 +13,6 @@ var SIITS={};
     event:{title:"إنزال وطني",city:"الرباط",at:"2026-12-05T11:00:00+00:00",until:"2026-12-05T18:00:00+00:00",place:"أمام وزارة الصحة"}};
   SIITS.LIVE=null; // بث مباشر: {at:"YYYY-MM-DDTHH:MM",title,who,role,poster,profile,url,noembed}
   SIITS.VIDEOS=[
-    {t:"الإنزال الوطني بالصور على إيقاع «نشيد المستقلة»",date:"2026-12-05",vid:"images/videos/inzal-watani-bissuwar-2026-12-05.mp4",poster:"images/videos/inzal-watani-bissuwar-2026-12-05.jpg",d:"محطات من الإنزال الوطني للنقابة المستقلة للممرضين وتقنيي الصحة أمام البرلمان بالرباط، يوم السبت 5 دجنبر 2026."},
-    {t:"مقاطعة التقارير: ما نُقاطع وما نستثني",date:"2026-11-29",vid:"images/videos/muqataa-taqarir-haraki-2026-11-29.mp4",poster:"images/videos/muqataa-taqarir-haraki-2026-11-29.jpg",d:"فيديو تعريفي بضوابط مقاطعة التقارير والبرامج الصحية الوطنية الـ45، تنفيذاً للبلاغ رقم 2، وموعدنا الإنزال الوطني يوم السبت 5 دجنبر 2026 بالرباط."},
     {t:"تهنئة بمناسبة اليوم العالمي للأشعة",date:"2026-11-08",vid:"images/videos/radiology-day-2026-11-08.mp4",poster:"images/videos/radiology-day-2026-11-08.jpg",d:"إلى تقنيات وتقنيي الأشعة في كل ربوع الوطن"}
   ];
   SIITS.NEWS=[
